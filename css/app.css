@@ -1,0 +1,522 @@
+  body,
+  html {
+      position: relative;
+      width: 100%;
+      height: 100%;
+  }
+
+  body {
+      text-align: center;
+      padding: 20px 20px;
+      font-family: Ubuntu, Tahoma, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #116606;
+      padding: 0px;
+      margin: 0px;
+      position: relative;
+      background-color: #0d5104;
+      background: -moz-radial-gradient(center, ellipse cover, #b4ddb4 0%, #009b0a 0%, #004203 100%, #002400 100%);
+      background: -webkit-radial-gradient(center, ellipse cover, #b4ddb4 0%, #009b0a 0%, #004203 100%, #002400 100%);
+      background: radial-gradient(ellipse at center, #b4ddb4 0%, #009b0a 0%, #004203 100%, #002400 100%);
+  }
+
+  .mediacontainer {
+      width: 100%;
+      height: 100%;
+      background-image: url(../images/snooker.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+  }
+
+  @keyframes default {
+      0% {
+          background-color: rgba(17, 102, 6, 0.8);
+      }
+
+      100% {
+          background-color: rgba(14, 84, 5, 0.8);
+      }
+  }
+
+  @-webkit-keyframes default {
+      0% {
+          background-color: rgba(17, 102, 6, 0.8);
+      }
+
+      100% {
+          background-color: rgba(14, 84, 5, 0.8);
+      }
+  }
+
+  @keyframes blink {
+      0% {
+          background-color: rgba(190, 0, 0, 0.8);
+      }
+
+      100% {
+          background-color: rgba(14, 84, 5, 0.8);
+      }
+  }
+
+  @-webkit-keyframes blink {
+      0% {
+          background-color: rgba(190, 0, 0, 0.8);
+      }
+
+      100% {
+          background-color: rgba(139, 0, 0, 0.8);
+      }
+  }
+
+  div.matchstarted {
+      -webkit-animation: default 1s linear infinite;
+      -moz-animation: default 1s linear infinite;
+      -ms-animation: default 1s linear infinite;
+      -o-animation: default 1s linear infinite;
+      animation: default 1s linear infinite;
+  }
+
+  div.matchstarted.highlight {
+      -webkit-animation: blink 1s linear infinite;
+      -moz-animation: blink 1s linear infinite;
+      -ms-animation: blink 1s linear infinite;
+      -o-animation: blink 1s linear infinite;
+      animation: blink 1s linear infinite;
+  }
+
+  .buttoncontainer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+  }
+
+  .buttoncontainer .col-xs-6 {}
+
+  .timers .col-xs-12 {
+      margin-top: 40px;
+      margin-bottom 40px;
+  }
+
+  .bgcontainer label {
+      font-size: 3vw;
+      color: white;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      font-weight: 300;
+      display: block;
+      margin-bottom: 20px;
+  }
+
+  h1 {
+      position: relative;
+      margin-top: 0px;
+      font-size: 7.5vw;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.2);
+      display: block;
+      margin: 0px;
+      padding: 15px;
+  }
+
+  .bgcontainer button {
+      color: white;
+      margin-top: 15px;
+      display: block;
+  }
+
+  .shotclock {}
+
+  .totaltime {}
+
+  .timercontainer {
+      color: white;
+      line-height: 9vw;
+      font-size: 14vw;
+  }
+
+  .shotclockcontainer {
+      color: white;
+      line-height: 18vw;
+      font-size: 28vw;
+  }
+
+  .topmargin {
+      margin-top: 10px;
+  }
+
+  .sec {
+      font-size: 6vw;
+  }
+
+  h1 .small {
+      font-size: 3vw;
+  }
+
+  .bgcontainer button.btn {
+      display: block;
+      border-radius: 3px;
+      border: 1px solid white;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.2);
+      border: 1px solid white;
+      font-size: 10vw;
+      padding: 5px;
+  }
+
+  #timer2 {
+      display: none;
+  }
+
+  button.btn.stop {
+      display: none;
+  }
+
+  button.btn.start {
+      display: none;
+      background-color: rgba(192, 209, 0, 0.9);
+      color: white;
+      border: 1px solid white;
+  }
+
+  button.btn.newgame {
+      display: none;
+  }
+
+  button.btn.pause {
+      display: none;
+      font-size: 4vw;
+  }
+
+  button.btn.resume {
+      display: none;
+      font-size: 4vw;
+      background-color: rgba(192, 209, 0, 0.9);
+      color: white;
+      border: 1px solid white;
+  }
+
+  button.btn.pausegame {
+      display: none;
+      font-size: 4vw;
+  }
+
+  button.btn.resumegame {
+      display: none;
+      font-size: 4vw;
+      background-color: rgba(192, 209, 0, 0.9);
+      color: white;
+      border: 1px solid white;
+  }
+
+  .modal-footer {
+      text-align: center;
+  }
+
+  .modal-body {
+      text-align: left;
+  }
+
+  .modal-body label {
+      text-transform: uppercase;
+      display: block;
+      padding-top: 10px;
+  }
+
+  .col-50-left {
+      padding-left: 15px;
+      padding-right: 5px;
+      width: 50%;
+      float: left;
+  }
+
+  .col-50-right {
+      padding-left: 5px;
+      padding-right: 15px;
+      width: 50%;
+      float: left;
+  }
+
+  .col-100 {
+      padding-left: 15px;
+      padding-right: 15px;
+      width: 100%;
+      float: left;
+  }
+
+  div.bgcontainer {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(17, 102, 6, 0.8);
+  }
+
+  .stopped {
+      color: rgba(192, 209, 0, 0.9);
+  }
+
+  .startnewgame {
+      display: none;
+  }
+
+  .settings,
+  .startnewgame {
+      position: absolute;
+      margin-left: auto;
+      margin-right: auto;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+  }
+
+  .settings a,
+  .startnewgame a {
+      color: white;
+      background-color: rgba(0, 0, 0, 0.2);
+      display: block;
+      width: 40%;
+      margin: 0 auto;
+      padding-left: 15px;
+      padding-right: 15px;
+      height: 30px;
+      line-height: 30px;
+      overflow: hidden;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      box-sizing: border-box;
+      border-bottom-right-radius: 10px;
+      border-bottom-left-radius: 10px;
+  }
+
+  .settings a:hover,
+  .settings:active,
+  .startnewgame a:hover,
+  .startnewgame:active {
+      text-decoration: none;
+  }
+
+  @media only screen and (min-width: 769px) {
+      .col-xs-12 {
+          width: 50%;
+      }
+
+      .timercontainer {
+          color: white;
+          line-height: 9vw;
+          font-size: 10vw
+      }
+
+      .shotclockcontainer {
+          color: white;
+          line-height: 9vw;
+          font-size: 10vw
+      }
+
+      .sec {
+          font-size: 4vw
+      }
+
+      .col-xs-12 {
+          width: 100%;
+      }
+
+      .timercontainer {
+          color: white;
+          line-height: 9vw;
+          font-size: 10vw
+      }
+
+      .shotclockcontainer {
+          color: white;
+          line-height: 9vw;
+          font-size: 10vw
+      }
+
+      .sec {
+          font-size: 4vw
+      }
+
+      div.mediacontainer {
+          box-sizing: content-box;
+          overflow: hidden;
+          border-radius: 6px;
+          width: 480px;
+          height: 640px;
+          position: relative;
+          margin: 0 auto;
+          border: 10px solid darkgreen;
+      }
+
+      h1 {
+          font-size: 24px;
+          line-height: 26.4px;
+      }
+
+      h1.pagetitle {
+          background-color: transparent;
+          margin-top: 50px;
+          margin-bottom: 20px;
+          font-size: 40px;
+      }
+
+      .bgcontainer .container {
+          max-width: 320px;
+          width: 320px;
+      }
+
+      .settings,
+      .startnewgame {
+          font-size: 12px;
+          line-height: 30px;
+      }
+
+      .bgcontainer label {
+          font-size: 9.6px;
+          line-heihgt: 13.7px;
+      }
+
+      .timercontainer {
+          font-size: 44.8px;
+          line-height: 28.8px;
+      }
+
+      .shotclockcontainer {
+          font-size: 89.6px;
+          line-height: 57.6px;
+      }
+
+      .sec {
+          font-size: 19.2px;
+          line-height: 28.8px;
+      }
+
+      .buttoncontainer {
+          position: absolute;
+      }
+
+      .bgcontainer button.btn {
+          font-size: 32px;
+          line-height: 185.7px;
+      }
+
+      button.btn.pause,
+      button.btn.resume,
+      button.btn.pausegame,
+      button.btn.resumegame {
+          font-size: 12.8px;
+          line-height: 50.3px;
+      }
+
+      .page {
+          margin-top: 20px;
+          margin-bottom: 20px;
+          max-width: 800px;
+      }
+
+      .page p {
+          font-size: 14px;
+          color: white;
+          font-weight: 300;
+          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      .page p a {
+          color: lightgoldenrodyellow;
+          font-weight: 600;
+      }
+
+      p.soon {
+          margin-top: 20px;
+          font-size: 14px;
+          font-weight: 300;
+          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+          color: white
+      }
+
+      .bubble h4 {
+          line-height: 32px;
+          font-size: 26px;
+          font-weight: 600;
+          color: darkgreen
+      }
+
+      .bubble {
+          margin: 0 auto;
+          margin-top: 40px;
+          margin-bottom: 10px;
+          position: relative;
+          width: 340px;
+          height: 55px;
+          padding: 0px;
+          background: #FFFFFF;
+          -webkit-border-radius: 12px;
+          -moz-border-radius: 12px;
+          border-radius: 12px;
+          border: #7F7F7F solid 1px;
+      }
+
+      .bubble:after {
+          content: '';
+          position: absolute;
+          border-style: solid;
+          border-width: 15px 16px 0;
+          border-color: #FFFFFF transparent;
+          display: block;
+          width: 0;
+          z-index: 1;
+          bottom: -15px;
+          left: 154px;
+      }
+
+      .bubble:before {
+          content: '';
+          position: absolute;
+          border-style: solid;
+          border-width: 15px 16px 0;
+          border-color: #7F7F7F transparent;
+          display: block;
+          width: 0;
+          z-index: 0;
+          bottom: -16px;
+          left: 154px;
+      }
+
+      .buttoncontainer {
+          bottom: 10px;
+          !important;
+      }
+
+  }
+
+  @media only screen and (max-width: 769px) {
+      .hidden-xs {
+          display: none;
+      }
+
+  }
+
+  @media only screen and (max-width: 767px) {
+      .zopim {
+          right: auto !important;
+          left: auto !important;
+          width: 100% !important;
+          text-align: center !important;
+      }
+
+      .zopim iframe {
+          margin: 0 auto !important;
+          display: block !Important;
+          width: 180px !important;
+      }
+
+      .zopim+.zopim iframe {
+          margin: 0 auto !important;
+          display: block !Important;
+          width: 320px !important;
+      }
+
+      .jx_ui_Widget.meshim_widget_components_ChatButton.mobile.br {
+          transform: scale(1) !important;
+      }
+  }

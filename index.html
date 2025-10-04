@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>Snooker shootout clock mobile</title>
+    <meta name="description" content="Snooker shootout clock for mobile. Test your skills against the clock">
+    <meta name="robots" content="index, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Snooker shootout clock">
+    <meta name="application-name" content="Snooker shootout clock">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.min.css">
+    <link rel="icon" sizes="192x192" href="images/icon192x192.png">
+    <link rel="shortcut icon" sizes="192x192" href="images/icon192x192.png">
+    <link rel="apple-touch-icon" href="images/icon60x60.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/icon120x120.png">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body>
+ <h1 class="pagetitle hidden-xs">Snooker Shootout Clock</h1>
+  <div class="mediacontainer">
+    <div class="bgcontainer">
+        <h1>snooker shootout clock<!--<span class="small"> .com</span>-->
+            <div class="settings"><a href="#" data-toggle="modal" data-target="#myModal">Settings</a></div>
+            <div class="startnewgame"><a href="#">New game</a></div>
+        </h1>
+        <div class="container topmargin">
+         <div class="row timers">
+            <div class="col-xs-12 totaltime">
+              <label>-  Total time  -</label>
+              <div class="timercontainer"><span id="timer">10:00</span><span class="sec"> min</span></div>      
+            </div>
+            <div class="col-xs-12 shotclock">
+                <label>-  Shot clock  -</label>
+                <div class="shotclockcontainer"><span id="shotclock">15</span><span class="sec"> sec</span></div>        
+            </div>
+          </div>
+        </div>
+        <div class="buttoncontainer">
+            <div class="container">
+            <button id="startmatch" class="btn startmatch">Start game</button>
+            <button id="startmatch" class="btn newgame">New game</button>
+            <button class="btn stop">Stop shot clock</button>
+            <button class="btn start">Start shot clock</button>
+                <div class="row">
+				<!-- 
+                    <div class="col-50-left">
+                       <button class="btn pause">Pause shot clock</button> 
+                        <button class="btn resume">Resume shot clock</button>
+                    </div>
+					-->
+                    <div class="col-100">
+                        <button class="btn pausegame">Pause Game</button>
+                        <button class="btn resumegame">Resume Game</button>
+                    </div>
+                </div>
+             </div>
+        </div>
+      </div>    
+    </div>
+    <span id="timer2"></span>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">SETTINGS</h4>
+          </div>
+          <div class="modal-body">
+            <label for="totaltimedropdown">Total time</label>
+            <select id="totaltimedropdown" class="form-control">
+                <option value="10" selected="selected">10 minutes</option>
+                <option value="15">15 minutes</option>
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="40">40 minutes</option>
+                <option value="50">50 minutes</option>
+                <option value="60">1 hour</option>
+            </select>
+            <label for="shotclocktimedropdown">first half shot clock</label>
+            <select id="shotclocktimedropdown" class="form-control">
+                <option value="10">10 seconds</option>
+                <option value="15" selected="selected">15 seconds</option>
+                <option value="20">20 seconds</option>
+                <option value="25">25 seconds</option>
+                <option value="30">30 seconds</option>
+            </select>
+            <label for="shotclocktimelasthalfdropdown">Last half shot clock </label>
+            <select id="shotclocktimelasthalfdropdown" class="form-control">
+                <option value="10" selected="selected">10 seconds</option>
+                <option value="15">15 seconds</option>
+                <option value="20">20 seconds</option>
+                <option value="25">25 seconds</option>
+                <option value="30">30 seconds</option>
+            </select>
+            </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary save" data-dismiss="modal">Save changes</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.plugins.min.js"></script>
+  </body>
+</html>
+
+
+
