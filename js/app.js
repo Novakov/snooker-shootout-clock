@@ -49,6 +49,7 @@ $(function () {
     var audioPlayded = false;
     var shotClockChanged = false;
     var shotClockPaused = false;
+    var resumeShotClockWhenResumingGame = false;
     $(".startmatch").click(function () {
         $("#timer").countdown({
             until: +totaltime, compact: true,
@@ -85,10 +86,10 @@ $(function () {
             $("#shotclock").text(firsthalf);
         }
         $(".pause").addClass("disabled").attr("disabled", "disabled");
-        $(".pausegame").addClass("disabled").attr("disabled", "disabled");
         $(".start").show();
         $(".stop").hide();
         $(".shotclockcontainer").addClass("stopped");
+        console.log('Shot clock on stop', { shotClockPaused }, $('#shotclock').data().countdown);
     });
 
     $(".start").click(function () {
@@ -100,11 +101,11 @@ $(function () {
             $("#shotclock").countdown("option", { until: +firsthalf });
         }
         $(".pause").removeClass("disabled").removeAttr("disabled");
-        $(".pausegame").removeClass("disabled").removeAttr("disabled");
         $(".stop").show();
         $(".start").hide();
         createjs.Sound.stop();
         $(".shotclockcontainer").removeClass("stopped");
+        console.log('Shot clock on start', { shotClockPaused }, $('#shotclock').data().countdown);
     });
 
     $(".pause").click(function () {
@@ -131,8 +132,13 @@ $(function () {
     });
 
     $(".pausegame").click(function () {
-        shotClockPaused = true;
-        $("#shotclock").countdown("pause");
+        if(!shotClockPaused) {
+            resumeShotClockWhenResumingGame = true;
+            $("#shotclock").countdown("pause");
+        } else {
+            resumeShotClockWhenResumingGame = false;
+            $(".start").addClass("disabled").attr("disabled", "disabled");
+        }
         $("#timer").countdown("pause");
         $("#timer2").countdown("pause");
         $(".pausegame").hide();
@@ -141,11 +147,16 @@ $(function () {
         $(".stop").addClass("disabled").attr("disabled", "disabled");
         $(".shotclockcontainer").addClass("stopped");
         $(".timercontainer").addClass("stopped");
+        console.log('Shot clock on pause', { shotClockPaused }, $('#shotclock').data().countdown);
     });
 
     $(".resumegame").click(function () {
-        shotClockPaused = false;
-        $("#shotclock").countdown("resume");
+        if(resumeShotClockWhenResumingGame) {
+            shotClockPaused = false;
+            $("#shotclock").countdown("resume");
+        } else {
+            $(".start").removeClass("disabled").removeAttr("disabled");
+        }
         $("#timer").countdown("resume");
         $("#timer2").countdown("resume");
         $(".pausegame").show();
@@ -155,6 +166,7 @@ $(function () {
         $(".shotclockcontainer").removeClass("stopped");
         $(".timercontainer").removeClass("stopped");
         createjs.Sound.stop();
+        console.log('Shot clock on resume', { shotClockPaused }, $('#shotclock').data().countdown);
     });
 
     $(".newgame, .startnewgame").click(function () {
@@ -174,6 +186,7 @@ $(function () {
     });
 
     function highlightLast5(periods) {
+        console.log('ticking', periods);
         if (!shotClockPaused) {
             if ($.countdown.periodsToSeconds(periods) === 5) {
                 $(".bgcontainer").addClass("highlight");
